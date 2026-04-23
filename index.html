@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema Fit & Power</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Tracking personal</p>
+        <h1>Sistema Fit & Power</h1>
+        <p class="subtitle">Peso, desafios, tendencia y progreso diario desde tu planilla original.</p>
+      </div>
+      <div class="header-actions" aria-label="Acciones principales">
+        <button class="icon-button" id="themeToggle" type="button" title="Cambiar tema" aria-label="Cambiar tema">◐</button>
+        <button class="text-button" id="exportCsv" type="button">Exportar CSV</button>
+        <button class="text-button quiet" id="resetData" type="button">Restaurar Excel</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="summary-grid" aria-label="Resumen de progreso">
+        <article class="metric">
+          <span>Actual</span>
+          <strong id="currentWeight">--</strong>
+          <small id="currentDate">--</small>
+        </article>
+        <article class="metric accent">
+          <span>Total bajado</span>
+          <strong id="totalLoss">--</strong>
+          <small>desde el primer registro</small>
+        </article>
+        <article class="metric">
+          <span>Promedio 7 dias</span>
+          <strong id="movingAverage">--</strong>
+          <small id="averageDelta">--</small>
+        </article>
+        <article class="metric">
+          <span>Mejor marca</span>
+          <strong id="lowestWeight">--</strong>
+          <small id="lowestDate">--</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="chart-panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Evolucion de peso</h2>
+              <p id="chartCaption">Registros importados desde Excel.</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Rango del grafico">
+              <button class="active" data-range="all" type="button">Todo</button>
+              <button data-range="30" type="button">30d</button>
+              <button data-range="14" type="button">14d</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="weightChart" width="1200" height="520" aria-label="Grafico de evolucion de peso"></canvas>
+          </div>
+        </div>
+
+        <aside class="side-panel">
+          <form id="entryForm" class="entry-form">
+            <h2>Nuevo registro</h2>
+            <label>
+              Fecha
+              <input id="dateInput" type="date" required />
+            </label>
+            <label>
+              Peso kg
+              <input id="weightInput" type="number" min="35" max="180" step="0.1" placeholder="72.8" required />
+            </label>
+            <label>
+              Nota o desafio
+              <textarea id="noteInput" rows="3" placeholder="Entreno, retencion, meta cumplida..."></textarea>
+            </label>
+            <button class="primary-button" type="submit">Guardar registro</button>
+          </form>
+
+          <div class="goal-box">
+            <div class="panel-heading compact">
+              <h2>Meta activa</h2>
+              <span id="goalDistance">--</span>
+            </div>
+            <label>
+              Objetivo kg
+              <input id="goalInput" type="number" min="35" max="180" step="0.1" />
+            </label>
+            <div class="progress-track" aria-hidden="true"><span id="goalBar"></span></div>
+            <p id="goalText">--</p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="lower-grid">
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Desafios e hitos</h2>
+              <p>Notas importantes detectadas en tu planilla.</p>
+            </div>
+          </div>
+          <div id="milestones" class="milestones"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-heading">
+            <div>
+              <h2>Registros</h2>
+              <p>Edita o elimina entradas guardadas en esta app.</p>
+            </div>
+            <input id="searchInput" class="search" type="search" placeholder="Buscar..." />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Peso</th>
+                  <th>Cambio</th>
+                  <th>Nota</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="recordsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
